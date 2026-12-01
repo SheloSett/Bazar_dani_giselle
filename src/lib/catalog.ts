@@ -79,6 +79,28 @@ export function matchesSearch(
   return words.every((w) => hay.includes(w));
 }
 
+// ---------- páginas de la grilla ----------
+
+// Productos por página en el catálogo público
+export const PAGE_SIZE = 15;
+
+// Números de página para los botones: siempre la primera, la última y las vecinas de
+// la que se ve; los saltos del medio van como "…" (null). Si el salto esconde un solo
+// número se muestra ese número, que ocupa lo mismo que los puntos.
+export function pageList(page: number, pages: number): (number | null)[] {
+  const keep = [...new Set([1, page - 1, page, page + 1, pages])]
+    .filter((n) => n >= 1 && n <= pages)
+    .sort((a, b) => a - b);
+  const out: (number | null)[] = [];
+  for (const n of keep) {
+    const prev = out.length ? out[out.length - 1] : null;
+    if (prev !== null && n - prev === 2) out.push(prev + 1);
+    else if (prev !== null && n - prev > 2) out.push(null);
+    out.push(n);
+  }
+  return out;
+}
+
 // ---------- URLs de fotos ----------
 
 // Miniatura que la app genera junto a cada foto (ver lib/uploads.ts)

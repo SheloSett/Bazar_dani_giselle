@@ -125,12 +125,12 @@ img { max-width: 100%; }
 .hero-in {
   background: var(--tile); border-radius: 26px;
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: center; gap: 20px 32px; padding: 40px 40px 40px 52px;
+  align-items: center; gap: 20px 32px; padding: 36px 36px 36px 48px;
 }
 /* logo grande en la portada, en su propia fila y centrado sobre el texto y las fotos */
 .hero-logo {
   grid-column: 1 / -1; justify-self: center;
-  display: block; height: 230px; width: auto; max-width: 380px;
+  display: block; height: 170px; width: auto; max-width: 300px;
   object-fit: contain; mix-blend-mode: multiply; /* ver .brand-logo */
 }
 .eyebrow {
@@ -147,7 +147,7 @@ img { max-width: 100%; }
 .hero-cta .btn { padding: 13px 24px; }
 .btn-light { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-line); }
 .hero-pics {
-  display: grid; gap: 12px; height: 380px;
+  display: grid; gap: 12px; height: 320px;
   grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr;
 }
 .hero-pics > .fit { min-height: 0; border-radius: 18px; background: #fff; }
@@ -155,6 +155,19 @@ img { max-width: 100%; }
 .hero-pics.n1 { grid-template-columns: 1fr; }
 .hero-pics.n2 { grid-template-rows: 1fr; }
 .hero-pics.n2 > .fit:first-child { grid-row: auto; }
+/* compu ancha: logo, texto y fotos en una sola fila. Con el logo arriba la portada
+   (y los banners, que toman su alto) llenaba toda la pantalla */
+@media (min-width: 1100px) {
+  .hero-in.with-logo {
+    grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 20px 40px; padding: 30px 32px 30px 40px;
+  }
+  .hero-in.with-logo .hero-logo { grid-column: auto; height: clamp(150px, 14vw, 200px); max-width: 240px; }
+  .hero-in.with-logo h1 { font-size: clamp(2rem, 3vw, 2.6rem); }
+  .hero-in.with-logo .hero-cta { margin-top: 22px; }
+  .hero-in.with-logo .hero-social { margin-top: 18px; }
+  .hero-in.with-logo .hero-pics { height: 300px; }
+}
 @media (max-width: 860px) {
   .hero { padding-top: 14px; }
   .hero-in { grid-template-columns: 1fr; gap: 22px; padding: 28px 22px 22px; border-radius: 22px; }
@@ -454,6 +467,38 @@ img { max-width: 100%; }
 }
 .dots i.on { background: #fff; }
 .empty { color: var(--soft); padding: 34px 0; grid-column: 1 / -1; text-align: center; }
+
+/* páginas de la grilla (Pager): pills como los rubros, la actual en verde */
+.pager {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 44px;
+}
+.pager ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; }
+.pg-n, .pg-step {
+  min-width: 42px; height: 42px; padding: 0 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  font-size: 0.92rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line); color: #5c5e60;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pg-step { color: var(--accent); }
+.pg-step .ic { width: 1.2em; height: 1.2em; vertical-align: 0; }
+.pg-step:disabled { opacity: 0.35; cursor: default; }
+.pg-n[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; cursor: default; }
+.pg-gap { min-width: 20px; text-align: center; color: var(--soft); }
+@media (hover: hover) {
+  .pg-n:not([aria-current]):hover, .pg-step:not(:disabled):hover {
+    background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent);
+  }
+}
+/* en el celular, flechas sin texto y botones más chicos: entran hasta 9 en una fila */
+@media (max-width: 560px) {
+  .pager { gap: 4px; margin-top: 36px; }
+  .pager ol { gap: 4px; }
+  .pg-n, .pg-step { min-width: 34px; height: 34px; padding: 0 8px; }
+  .pg-step { padding: 0; }
+  .pg-lbl { display: none; }
+}
 
 /* ---------- tarjetas de redes (entre los productos y el pie) ---------- */
 .social-cards { max-width: var(--wrap); margin: 0 auto; padding: 0 20px 30px; }

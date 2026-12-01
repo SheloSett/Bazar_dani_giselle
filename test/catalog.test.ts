@@ -8,6 +8,7 @@ import {
   money,
   normalizeText,
   ogImagePath,
+  pageList,
   stockDetail,
   stockLabel,
   thumbName,
@@ -133,5 +134,23 @@ describe('teléfono del cliente → número de WhatsApp', () => {
     assert.equal(waNumber('+54 9 11 4066-2350'), '5491140662350');
     assert.equal(waNumber('59899123456'), '59899123456');
     assert.equal(waNumber('40662350'), '40662350');
+  });
+});
+
+describe('páginas de la grilla', () => {
+  test('pocas páginas: todas', () => {
+    assert.deepEqual(pageList(1, 1), [1]);
+    assert.deepEqual(pageList(2, 3), [1, 2, 3]);
+  });
+
+  test('muchas: primera, última y vecinas, con "…" en los saltos', () => {
+    assert.deepEqual(pageList(1, 10), [1, 2, null, 10]);
+    assert.deepEqual(pageList(5, 10), [1, null, 4, 5, 6, null, 10]);
+    assert.deepEqual(pageList(10, 10), [1, null, 9, 10]);
+  });
+
+  test('un solo número escondido se muestra en vez de "…"', () => {
+    assert.deepEqual(pageList(4, 10), [1, 2, 3, 4, 5, null, 10]);
+    assert.deepEqual(pageList(4, 7), [1, 2, 3, 4, 5, 6, 7]);
   });
 });

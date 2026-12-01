@@ -9,6 +9,7 @@ import {
   matchesSearch,
   maxQuantity,
   money,
+  PAGE_SIZE,
   photoUrl,
   PUBLIC_STOCK_CAP,
   stockDetail,
@@ -20,6 +21,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { Gallery } from '@/components/Gallery';
 import { Hero, Perks } from '@/components/Hero';
 import { CategoryTiles } from '@/components/CategoryTiles';
+import { Pager } from '@/components/Pager';
 import { SiteFooter, WhatsAppFab } from '@/components/SiteFooter';
 import { SocialCards } from '@/components/SocialLinks';
 import {
@@ -100,6 +102,7 @@ export function Catalog({
   const [cart, setCart] = useState<Cart>({});
   const [category, setCategory] = useState('Todo');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1); // de la grilla; vuelve a 1 al cambiar rubro o búsqueda
   const [current, setCurrent] = useState<PublicProduct | null>(null);
   const [qty, setQty] = useState(1);
   const [cartOpen, setCartOpen] = useState(false);
@@ -183,11 +186,16 @@ export function Catalog({
     }
   }, []);
   useEffect(() => {
-    const onPop = (e: PopStateEvent) => {
-      const s = sheetsIn(e.state);
+    const show = (state: unknown) => {
+      const s = sheetsIn(state);
       setCurrent(s.product === null ? null : (products.find((p) => p.id === s.product) ?? null));
       setCartOpen(s.cart);
     };
+    // Al recargar (o cuando el celular recarga la pestaña al volver de WhatsApp) la
+    // entrada sigue diciendo qué panel estaba abierto: se vuelve a mostrar, si no
+    // "atrás" no cerraría nada y la X mostraría el panel de antes de recargar
+    show(window.history.state);
+    const onPop = (e: PopStateEvent) => show(e.state);
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, [products]);
@@ -287,6 +295,13 @@ export function Catalog({
     [products, category, search]
   );
 
+  // De a PAGE_SIZE por página. Cambiar de rubro o de búsqueda vuelve a la primera; por
+  // las dudas, una página que ya no existe muestra la última.
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const shownPage = Math.min(page, pages);
+  const firstShown = (shownPage - 1) * PAGE_SIZE;
+  const pageItems = list.slice(firstShown, firstShown + PAGE_SIZE);
+
   const items = useMemo(
     () =>
       Object.entries(cart)
@@ -363,6 +378,13 @@ export function Catalog({
 
   const pickCategory = (c: string) => {
     setCategory(c);
+    setPage(1);
+    browse();
+  };
+
+  // Otra página: sube al título de la grilla, si no se quedaría mirando el final
+  const goPage = (n: number) => {
+    setPage(n);
     browse();
   };
 
@@ -437,6 +459,7 @@ export function Catalog({
         <div className="sec-head" id="productos">
           <h2 className="sec-t">{category === 'Todo' ? 'Todos los productos' : category}</h2>
           <span className="sec-n">
+            {pages > 1 && `${firstShown + 1}–${firstShown + pageItems.length} de `}
             {list.length} {list.length === 1 ? 'producto' : 'productos'}
           </span>
         </div>
@@ -448,7 +471,10 @@ export function Catalog({
             placeholder="Buscar en el catálogo"
             aria-label="Buscar en el catálogo"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
           />
         </div>
         {tabs.length > 1 && (
@@ -457,7 +483,10 @@ export function Catalog({
               <button
                 key={c}
                 aria-pressed={c === category}
-                onClick={() => setCategory(c)}
+                onClick={() => {
+                  setCategory(c);
+                  setPage(1);
+                }}
               >
                 {c}
               </button>
@@ -473,10 +502,11 @@ export function Catalog({
               No encontramos productos con esa búsqueda. Probá con otra palabra.
             </p>
           )}
-          {list.map((p) => (
+          {pageItems.map((p) => (
             <ProductCard key={p.id} product={p} onOpen={openProduct} />
           ))}
         </div>
+        <Pager page={shownPage} pages={pages} onGo={goPage} />
       </main>
 
       <SocialCards settings={settings} waHref={waGeneral} />

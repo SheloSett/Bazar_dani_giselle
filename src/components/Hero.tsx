@@ -7,10 +7,12 @@ import { FitPhoto } from '@/components/FitPhoto';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { hasSocials, SocialLinks } from '@/components/SocialLinks';
 
-// Portada: bloque de color con el logo en grande y centrado arriba (pedido del
-// cliente: el del encabezado queda chico), el título, los botones, las redes y un
-// collage de fotos. Con banners cargados en Ajustes pasa a ser un carrusel: primero
-// este bloque y después las fotos.
+// Portada: bloque de color con el logo en grande (pedido del cliente: el del
+// encabezado queda chico), el título, los botones, las redes y un collage de fotos.
+// En la compu ancha el logo va a la izquierda, en la misma fila que el texto y las
+// fotos, para que la portada no ocupe toda la pantalla; más angosta va centrado
+// arriba. Con banners cargados en Ajustes pasa a ser un carrusel: primero este
+// bloque y después las fotos.
 export function Hero({
   settings,
   stats,
@@ -27,7 +29,7 @@ export function Hero({
   onBrowse: () => void;
 }) {
   const main = (
-    <div className="hero-in">
+    <div className={settings.logo ? 'hero-in with-logo' : 'hero-in'}>
       {settings.logo && (
         // eslint-disable-next-line @next/next/no-img-element
         <img className="hero-logo" src={thumbUrl(settings.logo)} alt={settings.shop_name} />
