@@ -1,19 +1,30 @@
-/* Diseño: fondo blanco, acento verde, tiles suaves, botones pill (estilo elegido en la demo) */
+/* Diseño: fondo blanco, verde salvia y dorado del logo, recuadros crema, botones pill
+   (paleta "Blanco y salvia", elegida entre las opciones de muestra) */
 :root {
   --bg: #ffffff;
-  --ink: #1a1c1e;
-  --soft: #73757a;
-  --line: #ececec;
-  --accent: #0d6b45;
-  --accent-soft: #e7f2ea;
-  --accent-line: #bcd9c6;
-  --tile: #f1f6f2;
+  --ink: #2c3229;
+  --soft: #72766a;
+  --line: #ece8df;
+  /* el salvia del logo (#636d5c) apenas más oscuro: la letra blanca encima se lee bien */
+  --accent: #5b6853;
+  --accent-soft: #ecefe4;
+  --accent-line: #cbd2bf;
+  /* el dorado del logo: sólo en detalles y siempre con letra oscura (con blanca no se lee) */
+  --gold: #e2b765;
+  --gold-ink: #2c3229;
+  --gold-soft: #f5ebd3;
+  --gold-deep: #7a5c1c;
+  /* descuentos y "últimas unidades": terracota, que combina con el salvia */
+  --off: #b8452f;
+  --off-ink: #9c3a26;
+  --placeholder: #c9ccbf; /* ícono de "sin foto" */
+  --tile: #f7f3ea;
   --tile-r: 16px;
-  --btn: #0d6b45;
-  --btn-ink: #f2faf5;
+  --btn: #5b6853;
+  --btn-ink: #ffffff;
   --btn-r: 999px;
-  --wa: #0f7a43;
-  --wa-ink: #f2faf5;
+  --wa: #5b6853;
+  --wa-ink: #ffffff;
   --shadow: 0 16px 38px rgba(20, 22, 25, 0.16);
   --wrap: 1280px; /* ancho máximo del contenido */
 }
@@ -83,7 +94,12 @@ img { max-width: 100%; }
 }
 .brand { font-weight: 700; font-size: 1.22rem; letter-spacing: -0.01em; }
 /* logo del negocio en lugar del nombre (se carga en Ajustes) */
-.brand-logo { display: block; height: 40px; width: auto; max-width: 200px; object-fit: contain; }
+/* multiply: si el logo trae fondo blanco o crema, se funde con el fondo claro en lugar
+   de verse como un recuadro (siempre va sobre fondos claros) */
+.brand-logo {
+  display: block; height: 40px; width: auto; max-width: 200px; object-fit: contain;
+  mix-blend-mode: multiply;
+}
 @media (max-width: 560px) { .brand-logo { height: 34px; max-width: 150px; } }
 /* logo cuadrado o redondo: bastante más grande (el redondo trae aire adentro) y con
    el nombre al lado */
@@ -96,7 +112,7 @@ img { max-width: 100%; }
 .pr-head .brand-logo { height: 64px; max-width: 260px; margin-bottom: 10px; }
 .btn-cart { position: relative; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.88rem; }
 .btn-cart .n {
-  background: var(--accent); color: #fff; border-radius: 999px;
+  background: var(--gold); color: var(--gold-ink); border-radius: 999px;
   min-width: 20px; height: 20px; display: grid; place-items: center;
   font-size: 0.7rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 6px;
   /* el número centrado de verdad: sin el interlineado de la página y recortado a la
@@ -115,7 +131,7 @@ img { max-width: 100%; }
 .hero-logo {
   grid-column: 1 / -1; justify-self: center;
   display: block; height: 230px; width: auto; max-width: 380px;
-  object-fit: contain;
+  object-fit: contain; mix-blend-mode: multiply; /* ver .brand-logo */
 }
 .eyebrow {
   font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em;
@@ -126,7 +142,7 @@ img { max-width: 100%; }
   font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.06;
   text-wrap: balance; max-width: 16ch;
 }
-.hero p { margin: 14px 0 0; color: #515b55; font-size: 1.04rem; max-width: 44ch; }
+.hero p { margin: 14px 0 0; color: #5a6055; font-size: 1.04rem; max-width: 44ch; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .hero-cta .btn { padding: 13px 24px; }
 .btn-light { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-line); }
@@ -201,7 +217,7 @@ img { max-width: 100%; }
 .hero-dot { width: 26px; height: 22px; display: grid; place-items: center; }
 .hero-dot::before {
   content: ''; width: 8px; height: 8px; border-radius: 999px;
-  background: #c9d3cc; transition: width 0.2s, background 0.2s;
+  background: #dcd6c8; transition: width 0.2s, background 0.2s;
 }
 .hero-dot[aria-current="true"]::before { width: 20px; background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .hero-dot::before { transition: none; } }
@@ -236,7 +252,7 @@ img { max-width: 100%; }
 .perks ul.n1 { grid-template-columns: minmax(0, 1fr); }
 .perk-ic {
   flex: 0 0 auto; width: 44px; height: 44px; border-radius: 999px;
-  display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; background: var(--gold-soft); color: var(--gold-deep);
 }
 .perk-ic .ic { width: 1.35em; height: 1.35em; }
 .perk-ic .ic-fill { width: 1.2em; height: 1.2em; }
@@ -251,6 +267,11 @@ img { max-width: 100%; }
 
 /* ---------- títulos de sección ---------- */
 .sec-t { font-weight: 800; letter-spacing: -0.02em; font-size: 1.5rem; margin: 0; line-height: 1.2; }
+/* rayita dorada debajo, como las líneas del logo */
+.sec-t::after {
+  content: ''; display: block; width: 38px; height: 3px; margin-top: 8px;
+  border-radius: 3px; background: var(--gold);
+}
 .sec-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   scroll-margin-top: 84px;
@@ -292,10 +313,10 @@ img { max-width: 100%; }
 @media (hover: hover) and (min-width: 721px) { .rubros-nav { display: grid; } }
 @media (max-width: 980px) { .rubros-grid { --per: 3; } }
 .rubro img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
-.rubro > .placeholder { position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; color: #b9c6bd; }
+.rubro > .placeholder { position: absolute; inset: 0; margin: auto; width: 30%; height: 30%; color: var(--placeholder); }
 .rubro::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(to top, rgba(10, 22, 15, 0.74), rgba(10, 22, 15, 0) 60%);
+  background: linear-gradient(to top, rgba(38, 42, 32, 0.74), rgba(38, 42, 32, 0) 60%);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 .rubro-txt { position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 1; color: #fff; }
@@ -337,7 +358,7 @@ img { max-width: 100%; }
 .search input::placeholder { color: var(--soft); }
 .tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
 .tabs button {
-  flex: 0 0 auto; font-size: 0.88rem; font-weight: 600; color: #5c5e60;
+  flex: 0 0 auto; font-size: 0.88rem; font-weight: 600; color: #5a5f55;
   padding: 7px 14px; white-space: nowrap; border-radius: 999px;
   border: 1px solid var(--line);
 }
@@ -370,7 +391,7 @@ img { max-width: 100%; }
 .item .ph-strip img { transition: transform 0.22s ease; }
 .item:hover .ph-strip img { transform: scale(1.04); }
 .item .ph-empty { width: 100%; height: 100%; display: grid; place-items: center; }
-.item .ph .placeholder { width: 38%; height: 38%; color: #b9c6bd; }
+.item .ph .placeholder { width: 38%; height: 38%; color: var(--placeholder); }
 @media (prefers-reduced-motion: reduce) {
   .item .ph-strip img, .item:hover .ph-strip img { transition: none; transform: none; }
 }
@@ -387,9 +408,9 @@ img { max-width: 100%; }
   position: absolute; top: 10px; z-index: 1; border-radius: 999px;
   padding: 4px 10px; font-size: 0.72rem; font-weight: 700; pointer-events: none;
 }
-.badge.off { left: 10px; background: #c8322b; color: #fff; }
+.badge.off { left: 10px; background: var(--off); color: #fff; }
 .badge.low {
-  right: 10px; background: rgba(255, 255, 255, 0.92); color: #a3271f;
+  right: 10px; background: rgba(255, 255, 255, 0.92); color: var(--off-ink);
   pointer-events: auto; line-height: inherit;
 }
 /* cantidad exacta al pasar el mouse por "Últimas unidades" */
@@ -475,7 +496,7 @@ img { max-width: 100%; }
 }
 
 /* ---------- pie ---------- */
-.site-footer { margin-top: 24px; background: var(--accent); color: #d8e9de; }
+.site-footer { margin-top: 24px; background: var(--accent); color: #e4e8db; }
 .site-footer :focus-visible { outline-color: #fff; }
 .foot-in {
   max-width: var(--wrap); margin: 0 auto; padding: 50px 20px 34px;
@@ -488,7 +509,7 @@ img { max-width: 100%; }
 @media (hover: hover) { .site-footer .social-row a:hover { background: #fff; color: var(--accent); } }
 .foot-col h3 {
   margin: 4px 0 12px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em;
-  text-transform: uppercase; color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase; color: #f1e2bd; /* dorado claro sobre el salvia */
 }
 .foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .foot-col li button { color: #fff; font-weight: 500; text-align: left; }
@@ -592,7 +613,7 @@ img { max-width: 100%; }
   background: var(--tile); border-radius: var(--tile-r); aspect-ratio: 4 / 3;
   display: grid; place-items: center;
 }
-.gallery .placeholder { width: 30%; height: 30%; color: #b9c6bd; }
+.gallery .placeholder { width: 30%; height: 30%; color: var(--placeholder); }
 .g-main { position: relative; background: var(--tile); border-radius: var(--tile-r); overflow: hidden; }
 .g-strip {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
@@ -638,10 +659,10 @@ img { max-width: 100%; }
 .sheet .price s { color: var(--soft); font-weight: 500; font-size: 0.8em; }
 .sheet .price .pct {
   display: inline-block; vertical-align: middle; margin-left: 8px;
-  background: #c8322b; color: #fff; border-radius: 999px;
+  background: var(--off); color: #fff; border-radius: 999px;
   padding: 2px 9px; font-size: 0.72rem; font-weight: 700;
 }
-.stock-note { margin: 4px 0 0; font-size: 0.86rem; font-weight: 700; color: #a3271f; }
+.stock-note { margin: 4px 0 0; font-size: 0.86rem; font-weight: 700; color: var(--off-ink); }
 .stock-note.out { color: var(--soft); }
 .qty { display: flex; align-items: center; gap: 18px; margin: 18px 0; }
 .qty button {
@@ -677,7 +698,7 @@ img { max-width: 100%; }
 }
 .line .st button:disabled { opacity: 0.35; cursor: default; }
 .line .st output { min-width: 30px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.92rem; }
-.line .nm .warn { color: #a3271f; }
+.line .nm .warn { color: var(--off-ink); }
 .total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 8px; font-weight: 700; }
 .total .v { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
 .pv-label { font-size: 0.78rem; font-weight: 700; color: var(--soft); margin: 6px 0 6px; }
@@ -721,7 +742,7 @@ img { max-width: 100%; }
   background: var(--tile); display: grid; place-items: center;
 }
 .ord-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ord-ph .placeholder { width: 40%; height: 40%; color: #b9c6bd; }
+.ord-ph .placeholder { width: 40%; height: 40%; color: var(--placeholder); }
 .ord-nm { flex: 1; min-width: 0; }
 .ord-nm strong { display: block; font-weight: 600; line-height: 1.3; }
 .ord-nm small { color: var(--soft); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
@@ -803,7 +824,7 @@ img { max-width: 100%; }
   position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
   display: flex; flex-direction: column; gap: 18px;
   /* verde bosque, más oscuro que el pie del catálogo: el panel se distingue de la tienda */
-  padding: 22px 14px; background: #123d2e; color: #cfe3d7;
+  padding: 22px 14px; background: #3f4a3b; color: #dde3d4;
 }
 .adm-side :focus-visible { outline-color: #fff; }
 .adm-side .brand { padding: 2px 12px; color: #fff; }
@@ -813,13 +834,13 @@ img { max-width: 100%; }
 .adm-side a, .adm-side button {
   display: flex; align-items: center; gap: 10px; width: 100%;
   padding: 10px 12px; border-radius: 10px; text-decoration: none; text-align: left;
-  font-weight: 600; font-size: 0.92rem; color: #cfe3d7;
+  font-weight: 600; font-size: 0.92rem; color: #dde3d4;
 }
 .adm-side .ic { width: 1.2em; height: 1.2em; flex: 0 0 auto; }
 @media (hover: hover) {
   .adm-side a:hover, .adm-side button:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
 }
-.adm-side a[aria-current="page"] { background: #fff; color: #123d2e; }
+.adm-side a[aria-current="page"] { background: #fff; color: #3f4a3b; }
 /* cuántos pedidos siguen pendientes, al lado de "Pedidos" */
 .side-count {
   margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px;
@@ -920,7 +941,7 @@ img { max-width: 100%; }
   background: var(--tile); display: grid; place-items: center;
 }
 .cat-cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cat-cover-img .placeholder { width: 32%; height: 32%; color: #b9c6bd; }
+.cat-cover-img .placeholder { width: 32%; height: 32%; color: var(--placeholder); }
 .cat-auto {
   position: absolute; left: 6px; bottom: 6px;
   background: rgba(23, 25, 28, 0.72); color: #fff; border-radius: 6px;
@@ -957,7 +978,7 @@ img { max-width: 100%; }
 }
 .tbl .thumb-empty {
   width: 46px; height: 46px; border-radius: 10px; background: var(--tile);
-  display: grid; place-items: center; color: #b9c6bd;
+  display: grid; place-items: center; color: var(--placeholder);
 }
 .tbl .price-cell { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .tbl .row-actions { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
@@ -1197,7 +1218,7 @@ img { max-width: 100%; }
 }
 .pr-ph { aspect-ratio: 4 / 3; background: var(--tile); display: grid; place-items: center; }
 .pr-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pr-ph .placeholder { width: 34%; height: 34%; color: #b9c6bd; }
+.pr-ph .placeholder { width: 34%; height: 34%; color: var(--placeholder); }
 .pr-info { padding: 10px 12px 12px; }
 .pr-info strong { display: block; font-weight: 700; line-height: 1.3; }
 .pr-price {

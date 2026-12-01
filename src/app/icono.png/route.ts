@@ -11,7 +11,7 @@ const SIZE = 192;
 // Canasta blanca sobre fondo verde. Solo trazos, sin texto: el servidor no
 // tiene por qué tener fuentes instaladas.
 const DEFAULT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 24 24">
-  <rect width="24" height="24" rx="5.5" fill="#0d6b45"/>
+  <rect width="24" height="24" rx="5.5" fill="#5b6853"/>
   <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.4 2.4) scale(0.8)">
     <path d="M4.5 9h15l-1.4 10.5h-12L4.5 9z"/>
     <path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/>
