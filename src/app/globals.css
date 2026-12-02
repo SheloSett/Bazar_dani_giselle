@@ -155,8 +155,7 @@ img { max-width: 100%; }
 .hero-pics.n1 { grid-template-columns: 1fr; }
 .hero-pics.n2 { grid-template-rows: 1fr; }
 .hero-pics.n2 > .fit:first-child { grid-row: auto; }
-/* compu ancha: logo, texto y fotos en una sola fila. Con el logo arriba la portada
-   (y los banners, que toman su alto) llenaba toda la pantalla */
+/* compu ancha: logo, texto y fotos en una sola fila para mantener baja la portada */
 @media (min-width: 1100px) {
   .hero-in.with-logo {
     grid-template-columns: auto minmax(0, 1.1fr) minmax(0, 1fr);
@@ -192,26 +191,27 @@ img { max-width: 100%; }
 .social-row .ic { width: 1.25em; height: 1.25em; vertical-align: 0; }
 @media (hover: hover) { .social-row a:hover { background: var(--accent); color: #fff; } }
 
-/* portada con banners: tira deslizable, una imagen por vez. En la compu todas toman el
-   alto de la más alta (la portada con el logo); en el celular cada una tiene el suyo
-   (ver más abajo). El banner se ve entero sobre su foto desenfocada. */
+/* portada con banners: cada imagen conserva su alto y la tira toma el de la activa.
+   El banner es 3:1 en la compu y cuadrado en el celular, sin depender del texto del
+   logo. Las fotos con otra proporción se ven enteras sobre su fondo desenfocado. */
 .hero-wrap { position: relative; }
 .hero-track {
   /* relative: la posición de cada imagen (offsetLeft) se mide desde la tira */
   position: relative;
   display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  align-items: flex-start; transition: height 0.3s ease;
   scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
 }
 .hero-track::-webkit-scrollbar { display: none; }
 .hero-slide { flex: 0 0 100%; display: flex; scroll-snap-align: start; scroll-snap-stop: always; }
 .hero-slide > .hero-in { flex: 1; min-width: 0; }
 .hero-banner {
-  position: relative; flex: 1; min-width: 0; min-height: 320px; overflow: hidden;
+  position: relative; flex: 1; min-width: 0; min-height: 0; aspect-ratio: 3 / 1; overflow: hidden;
   border-radius: 26px; background: var(--tile);
   /* Safari: que el borde redondeado recorte también la capa desenfocada */
   transform: translateZ(0);
 }
-/* la foto no estira la tira: llena el lugar que le deja la portada */
+/* la foto llena el recuadro sin modificar su proporción */
 .hero-banner > .fit { position: absolute; inset: 0; }
 .hero-nav {
   position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
@@ -244,12 +244,10 @@ img { max-width: 100%; }
 .hero-step .ic { width: 1.25em; height: 1.25em; }
 @media (hover: hover) and (min-width: 721px) { .hero-step { display: none; } }
 @media (max-width: 860px) {
-  /* cada imagen con su alto: el banner cuadrado, no del alto de la portada (que en el
-     celular es larga); la tira toma el de la que se ve (HeroCarousel) */
-  .hero-track { gap: 10px; align-items: flex-start; transition: height 0.3s ease; }
-  .hero-banner { border-radius: 22px; min-height: 0; aspect-ratio: 1 / 1; }
+  .hero-track { gap: 10px; }
+  .hero-banner { border-radius: 22px; aspect-ratio: 1 / 1; }
 }
-@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .hero-track { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-track { transition: none; } }
 
 /* ---------- beneficios ---------- */
 .perks { max-width: var(--wrap); margin: 0 auto; padding: 16px 20px 0; }

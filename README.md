@@ -83,11 +83,13 @@ alguno, pasa a ser un carrusel: primero la portada del logo, con el título y lo
 botones, y después los banners. Pasa sola cada 6 segundos y se desliza con el dedo,
 las flechas o los puntos; se frena con el mouse encima, con el foco del teclado
 adentro, con el dedo apoyado, cuando casi no se ve y si la persona pidió menos
-movimiento. En la compu todas las imágenes toman el alto de la portada del logo y las
-flechas van a los costados; en el celular los banners son cuadrados, la tira toma el
-alto de la que se ve y las flechas van al lado de los puntos. El banner se ve siempre
-entero (suelen traer texto) sobre la misma foto desenfocada. Se guardan a 2000 px de
-lado mayor, no a 1200 como las de los productos, porque ocupan todo el ancho.
+movimiento. En la compu los banners mantienen una proporción 3:1 (recomendado:
+1920 × 640 px) y las flechas van a los costados; en el celular los banners son
+cuadrados y las flechas van al lado de los puntos. La tira toma el alto de la imagen
+activa, mientras la portada del logo conserva el alto que necesita su contenido.
+El banner se ve siempre entero (suelen traer texto), con fondo desenfocado si la foto
+tiene otra proporción. Se guardan a 2000 px de lado mayor, no a 1200 como las de los
+productos, porque ocupan todo el ancho.
 
 ## Logo
 

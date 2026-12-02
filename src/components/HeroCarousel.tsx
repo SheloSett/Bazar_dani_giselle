@@ -70,8 +70,8 @@ export function HeroCarousel({ slides }: { slides: ReactNode[] }) {
     return () => window.clearTimeout(t);
   }, [index, paused, n, go]);
 
-  // Con menos de la mitad a la vista no pasa sola: en el celular cambia de alto (ver
-  // abajo) y movería lo que se está mirando más abajo
+  // Con menos de la mitad a la vista no pasa sola: cambia de alto (ver abajo) y
+  // movería lo que se está mirando más abajo
   useEffect(() => {
     const el = track.current;
     if (!el) return;
@@ -82,16 +82,14 @@ export function HeroCarousel({ slides }: { slides: ReactNode[] }) {
     return () => io.disconnect();
   }, [hold]);
 
-  // En el celular cada imagen tiene su alto (la portada con el logo es más alta que un
-  // banner) y la tira toma el de la que se ve. En la compu todas se estiran al de la
-  // más alta (align-items: stretch) y no se le fija ninguno.
+  // Cada imagen tiene su alto: los banners conservan su proporción y la portada del
+  // logo puede crecer con el texto. La tira toma el alto de la imagen activa.
   useEffect(() => {
     const el = track.current;
     if (!el) return;
     const fit = () => {
       const slide = el.children[index] as HTMLElement | undefined;
-      const own = getComputedStyle(el).alignItems === 'flex-start';
-      el.style.height = own && slide ? `${slide.offsetHeight}px` : '';
+      el.style.height = slide ? `${slide.getBoundingClientRect().height}px` : '';
     };
     fit();
     // cambia con el ancho de la pantalla y cuando terminan de cargar letras y fotos

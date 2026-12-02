@@ -85,8 +85,8 @@ export function BannerManager({ initial, max }: { initial: Banner[]; max: number
         <h3>Medidas recomendadas (ancho × alto)</h3>
         <p>
           <strong>Para el banner ancho de la compu: 1920 × 640 px.</strong> Imagen
-          horizontal, proporción 3:1. Es una medida orientativa: el alto del banner
-          se adapta a la pantalla y al contenido de la portada.
+          horizontal, proporción 3:1. El banner mantiene esa proporción en la compu:
+          una foto de estas medidas llena el espacio sin franjas ni recortes.
         </p>
         <p>
           <strong>Si preferís priorizar el celular: 1080 × 1080 px.</strong> Imagen
