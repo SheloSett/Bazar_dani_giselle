@@ -1185,6 +1185,12 @@ img { max-width: 100%; }
 .photo-card .del:disabled { opacity: 0.4; cursor: default; }
 /* banners de la portada: más anchos que altos */
 .photo-card.wide img { width: 176px; }
+.banner-guide {
+  margin-bottom: 18px; padding: 16px; border: 1px solid var(--accent-line);
+  border-radius: 14px; background: var(--accent-soft); font-size: 0.9rem;
+}
+.banner-guide h3 { margin: 0; font-size: 1rem; }
+.banner-guide p { margin: 10px 0 0; }
 
 /* zona para arrastrar y soltar fotos */
 .dropzone {

@@ -81,6 +81,25 @@ export function BannerManager({ initial, max }: { initial: Banner[]; max: number
     <div>
       {error && <div className="msg-err">{error}</div>}
 
+      <div className="banner-guide" id="banner-size-guide">
+        <h3>Medidas recomendadas (ancho × alto)</h3>
+        <p>
+          <strong>Para el banner ancho de la compu: 1920 × 640 px.</strong> Imagen
+          horizontal, proporción 3:1. Es una medida orientativa: el alto del banner
+          se adapta a la pantalla y al contenido de la portada.
+        </p>
+        <p>
+          <strong>Si preferís priorizar el celular: 1080 × 1080 px.</strong> Imagen
+          cuadrada, proporción 1:1. Llena el espacio del celular, pero en la compu
+          deja fondo desenfocado a los costados.
+        </p>
+        <p>
+          Cada foto se usa tanto en la compu como en el celular y se muestra entera,
+          sin cortar ni deformar. Las horizontales dejan fondo desenfocado arriba y
+          abajo en el celular. Ninguna proporción llena ambos espacios a la vez.
+        </p>
+      </div>
+
       {banners.length > 0 && (
         <div className="photos-grid">
           {banners.map((b, i) => (
@@ -145,6 +164,7 @@ export function BannerManager({ initial, max }: { initial: Banner[]; max: number
             id="banner-files"
             type="file"
             accept={PHOTO_TYPES.join(',')}
+            aria-describedby="banner-size-guide banner-upload-limits"
             multiple
             hidden
             disabled={busy}
@@ -152,15 +172,13 @@ export function BannerManager({ initial, max }: { initial: Banner[]; max: number
           />
         </label>
       )}
-      <p className="section-note" style={{ marginTop: 12 }}>
-        Sin banners, la portada queda fija. Con alguno, la portada pasa a ser un carrusel:
-        primero va la del logo, con el título y los botones, y después estas fotos en este
-        orden; cambian solas cada pocos segundos y también se pueden pasar con el dedo. Hasta{' '}
-        {max} fotos, JPG, PNG, WebP o AVIF de hasta 8 MB. En la compu se ven en una franja
-        apaisada (del alto de la portada, unas tres veces más ancha que alta) y en el
-        celular cuadradas: una foto cuadrada (como un posteo de Instagram) queda bien en
-        los dos. Se ven siempre enteras, sin cortar; si tienen otra
-        forma, sobre la misma foto desenfocada.
+      <p className="section-note" id="banner-upload-limits" style={{ marginTop: 12 }}>
+        Hasta {max} fotos. Formatos: JPG, PNG, WebP o AVIF. Máximo 8 MB por foto.
+      </p>
+      <p className="section-note">
+        Sin banners, la portada queda fija. Al cargar fotos, se muestran después de
+        la portada del logo en este orden; pasan solas cada 6 segundos y también se
+        pueden cambiar con las flechas, los puntos o el dedo.
       </p>
     </div>
   );
